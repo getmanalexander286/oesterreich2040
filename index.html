@@ -4,16 +4,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23ef4444%22/%3E%3Cpath d=%22M13 3L5 14h6l-1 7 8-11h-6z%22 fill=%22white%22/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css">
 <script>(function(){var q=new URLSearchParams(location.search);var c=q.get('c')||q.get('code');if(c){location.replace('play.html'+location.search);}})();</script></head>
 <body>
-<div class="hero" style="max-width:900px">
-  <div class="logo"><div class="logo-mark"></div><h1 class="title">ÖSTERREICH 2040<small>MISSION ENERGIEWENDE</small></h1></div>
-  <p class="muted" style="font-size:18px;margin-top:20px">Eine Regierungssimulation für 10–15 Ministerinnen und Minister. Der Beamer ist Österreich. Jeder Laptop ist ein Ministerium.</p>
-  <div class="cards3" style="grid-template-columns:1.4fr 1fr">
-    <div class="bigcard"><div class="ic">🏛️</div><h2>Ich bin Minister/in</h2><div class="muted">Gib den Spielcode vom Beamer ein:</div>
-      <input id="code" maxlength="4" placeholder="K7Q2" autocomplete="off" style="font-size:34px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;text-align:center">
-      <button class="btn primary lg" id="go">Beitreten</button></div>
-    <a class="bigcard" href="host.html"><div class="ic">🗺️</div><h2>Ich leite das Spiel</h2><div class="muted">Für den Beamer-Laptop der Lehrkraft: Spiel erstellen, Code anzeigen, steuern.</div></a>
+<main class="hero">
+  <div class="logo"><div class="logo-mark"></div><h1 class="title" style="font-size:clamp(44px,11vw,76px)">Österreich 2040<small>Mission Energiewende</small></h1></div>
+  <p style="font-size:19px;max-width:60ch;margin-top:24px">Ihr seid die Bundesregierung. Jede und jeder führt ein Ministerium, gemeinsam bringt ihr Österreich durch die Energiewende. Am Ende wartet der Code für den nächsten Raum.</p>
+  <div class="cards3">
+    <section class="bigcard"><h2>Beitreten</h2><label class="muted" for="code">Spielcode vom Beamer</label>
+      <input id="code" maxlength="4" placeholder="K7Q2" autocomplete="off" style="font-size:40px;letter-spacing:.2em;text-transform:uppercase;font-weight:900;font-stretch:70%;text-align:center">
+      <button class="btn primary lg" id="go">Beitreten</button></section>
+    <a class="bigcard" href="host.html"><h2>Spiel leiten</h2><div class="muted">Für den Beamer-Laptop der Lehrkraft. Erstellt ein neues Spiel, zeigt den Spielcode und öffnet die Steuerung.</div><span class="btn" style="align-self:flex-start;margin-top:auto">Neues Spiel erstellen</span></a>
   </div>
-</div>
+</main>
 <script src="js/common.js"></script>
 <script>
 const go=()=>{const c=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==4)return toast('Der Code hat 4 Zeichen.','err');location.href='play.html?c='+c;};

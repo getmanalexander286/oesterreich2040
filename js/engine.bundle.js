@@ -5,63 +5,63 @@ defs["./data"]=function(module,exports,require){
 // Alle Zahlen sind Spielwerte. 1 EE (Energieeinheit) ≈ 100 MW Leistung im Jahresmittel.
 
 const MINISTRIES = [
-  { id: 'kanzler', name: 'Bundeskanzleramt', title: 'Bundeskanzler/in & Energie', color: '#e2e8f0', icon: 'kanzler',
+  { id: 'kanzler', name: 'Bundeskanzleramt', title: 'Bundeskanzler/in & Energie', color: '#17212B', icon: 'kanzler',
     desc: 'Du führst die Regierung: Gesamtstrategie, Prioritäten, Koordination der Ministerien.',
     ability: { id: 'prioritaet', name: 'Regierungspriorität', desc: 'Einmal pro Spiel: Ein beantragtes Projekt überspringt die Kabinettsabstimmung und wird doppelt so schnell gebaut.', target: 'project' },
     intel: ['Die EU prüft Österreich: Erneuerbaren-Anteil ≥ 70 % und CO₂-Index ≤ 65 gelten als Erfolg.', 'Du kannst einen Regierungsschwerpunkt setzen. Projekte im Schwerpunkt werden 25 % schneller gebaut.'] },
-  { id: 'solar', name: 'Solarministerium', title: 'Solarminister/in', color: '#fde047', icon: 'solar',
+  { id: 'solar', name: 'Solarministerium', title: 'Solarminister/in', color: '#B88A00', icon: 'solar',
     desc: 'Photovoltaik: Standorte prüfen, Erträge berechnen, Solarprojekte beantragen.',
     ability: { id: 'dachoffensive', name: 'Dachoffensive', desc: 'Sofort +3 EE Solarleistung auf öffentlichen Dächern (kostet 1 Mrd €).' },
     intel: ['Die Sonneneinstrahlung ist im Osten und Süden Österreichs am höchsten (Burgenland, Südsteiermark, Kärnten).', 'Bei einer Dunkelflaute liefert PV kaum Strom – Speicher müssen vorher voll sein.'] },
-  { id: 'wind', name: 'Windministerium', title: 'Windminister/in', color: '#67e8f9', icon: 'wind',
+  { id: 'wind', name: 'Windministerium', title: 'Windminister/in', color: '#0B8597', icon: 'wind',
     desc: 'Windkraft: Windgeschwindigkeiten vergleichen, Windparks planen, Wetter beachten.',
     ability: { id: 'repowering', name: 'Repowering-Sofortprogramm', desc: 'Alte Windräder werden durch stärkere ersetzt: +15 % Windleistung (mind. +2 EE).' },
     intel: ['Du hast Zugang zum Wetterdienst und erhältst Vorwarnungen zu Windflauten und Stürmen. Gib sie weiter!', 'Die besten Windstandorte liegen im Osten: Parndorfer Platte und Weinviertel.'] },
-  { id: 'wasser', name: 'Wasserkraftministerium', title: 'Wasserkraftminister/in', color: '#60a5fa', icon: 'wasser',
+  { id: 'wasser', name: 'Wasserkraftministerium', title: 'Wasserkraftminister/in', color: '#1C5FA8', icon: 'wasser',
     desc: 'Wasserkraft: Wassermengen analysieren, Turbinen wählen, Gewässer schützen.',
     ability: { id: 'spitzenlast', name: 'Spitzenlastbetrieb', desc: 'Speicherseen öffnen: +25 % Wasserkraft für 90 Sekunden.' },
     intel: ['Wasserkraft liefert ca. 60 % des österreichischen Stroms – sie hängt aber von Niederschlag ab.', 'Bei Trockenheit sinkt die Produktion der Laufkraftwerke deutlich.'] },
-  { id: 'speicher', name: 'Speicherministerium', title: 'Speicherminister/in', color: '#a3e635', icon: 'speicher',
+  { id: 'speicher', name: 'Speicherministerium', title: 'Speicherminister/in', color: '#4E8A12', icon: 'speicher',
     desc: 'Speicher: Laden, Reserve halten oder einspeisen. Du entscheidest, wann Energie fließt.',
     ability: { id: 'turbo', name: 'Turbinen-Vollast', desc: 'Doppelte Speicherleistung für 90 Sekunden.' },
     intel: ['Speicher erzeugen keine Energie – sie verschieben sie zeitlich. Lade sie bei Überschuss!', 'Halte Kontakt zum Windministerium: Es erfährt Flauten früher als du.'] },
-  { id: 'netz', name: 'Netzministerium', title: 'Netzminister/in', color: '#fb923c', icon: 'netz',
+  { id: 'netz', name: 'Netzministerium', title: 'Netzminister/in', color: '#C2410C', icon: 'netz',
     desc: 'Stromnetz: Engpässe erkennen, Anlagen anschließen, Leitungen reparieren, Blackouts verhindern.',
     ability: { id: 'notschaltung', name: 'Notschaltung', desc: 'Alle beschädigten Leitungen werden sofort umgeschaltet, Netzstabilität +10.' },
     intel: ['Die Salzburgleitung (Salzburg–Linz) ist seit Jahren einer der größten Engpässe.', 'Neue Kraftwerke belasten die Leitung, an die sie angeschlossen werden. Prüfe Last + Zusatz ≤ Kapazität.'] },
-  { id: 'finanzen', name: 'Finanzministerium', title: 'Finanzminister/in', color: '#d4af37', icon: 'finanzen',
+  { id: 'finanzen', name: 'Finanzministerium', title: 'Finanzminister/in', color: '#7D5A1E', icon: 'finanzen',
     desc: 'Staatsbudget: Anträge prüfen, finanzieren oder ablehnen, Schulden vermeiden.',
     ability: { id: 'eufoerderung', name: 'EU-Fördermittel', desc: 'Einmal pro Spiel: +4 Mrd € aus dem EU-Klimafonds.' },
     intel: ['Zu Beginn jeder neuen Regierungsperiode gibt es eine Budgettranche.', 'Vergleiche Kosten pro Wirkung (z. B. Mrd € pro EE). Nicht alles ist gleich effizient.'] },
-  { id: 'umwelt', name: 'Umweltministerium', title: 'Umweltminister/in', color: '#4ade80', icon: 'umwelt',
+  { id: 'umwelt', name: 'Umweltministerium', title: 'Umweltminister/in', color: '#2B7A4B', icon: 'umwelt',
     desc: 'Umwelt & CO₂: Standorte prüfen, Naturschutz sichern, CO₂ senken.',
     ability: { id: 'klimarat', name: 'Klimarat der Bürger', desc: 'Akzeptanz +6, Zufriedenheit +3.' },
     intel: ['Geheim: Das Hochmoor im Ennstal ist Natura-2000-Schutzgebiet.', 'Geheim: Im Nationalpark Hohe Tauern sind Windparks verboten.', 'Geheim: Die Ybbs-Restrecke ist eine der letzten frei fließenden Strecken – wichtig für Fische (Huchen).'] },
-  { id: 'industrie', name: 'Industrieministerium', title: 'Industrieminister/in', color: '#94a3b8', icon: 'industrie',
+  { id: 'industrie', name: 'Industrieministerium', title: 'Industrieminister/in', color: '#5C6B7A', icon: 'industrie',
     desc: 'Industrie: Energiebedarf analysieren, Effizienz steigern, Produktionsausfälle verhindern.',
     ability: { id: 'lastabwurf', name: 'Industrieller Lastabwurf', desc: 'Strombedarf −6 EE für 90 Sekunden (kostet 0,5 Mrd € Produktionsausfall).' },
     intel: ['Die Industrie verbraucht rund ein Drittel der Energie in Österreich.', 'Mit Lastmanagement kann die Industrie ihren Verbrauch kurzfristig senken – das kostet aber Produktion.'] },
-  { id: 'krise', name: 'Krisenministerium', title: 'Krisenminister/in', color: '#f87171', icon: 'krise',
+  { id: 'krise', name: 'Krisenministerium', title: 'Krisenminister/in', color: '#C8102E', icon: 'krise',
     desc: 'Versorgungssicherheit: Krisen analysieren, Notfallstufen setzen, kritische Infrastruktur schützen.',
     ability: { id: 'notfallplan', name: 'Notfallplan aktivieren', desc: 'Nur während einer Krise: Krisenfortschritt +25 %, Schaden halbiert.' },
     intel: ['Notfallstufen senken den Verbrauch (Rationierung), verärgern aber die Bevölkerung.', 'Fällt die Netzstabilität unter 15 % bei Strommangel, droht ein Blackout.'] },
-  { id: 'waerme', name: 'Wärmeministerium', title: 'Wärmeminister/in', color: '#fb7185', icon: 'waerme',
+  { id: 'waerme', name: 'Wärmeministerium', title: 'Wärmeminister/in', color: '#C2255C', icon: 'waerme',
     desc: 'Heizung & Wärme: Wärmepumpen, Fernwärme, Heizsysteme vergleichen.',
     ability: { id: 'abwaerme', name: 'Abwärme-Offensive', desc: 'Industrieabwärme ins Fernwärmenetz: Wärme-CO₂ dauerhaft −3.' },
     intel: ['Eine Wärmepumpe macht aus 1 kWh Strom etwa 3–4 kWh Wärme (COP 3–4).', 'Wärmepumpen erhöhen den Strombedarf leicht, senken aber CO₂ stark.'] },
-  { id: 'komm', name: 'Kommunikationsministerium', title: 'Kommunikationsminister/in', color: '#2dd4bf', icon: 'komm',
+  { id: 'komm', name: 'Kommunikationsministerium', title: 'Kommunikationsminister/in', color: '#0E8A6B', icon: 'komm',
     desc: 'Bevölkerung: informieren, Proteste verstehen, Akzeptanz steigern.',
     ability: { id: 'pressekonferenz', name: 'Pressekonferenz', desc: 'Zufriedenheit +6, Akzeptanz +4, ein Protest endet.' },
     intel: ['Liegt die Akzeptanz unter 40 %, entstehen bei neuen Anlagen leicht Proteste.', 'Transparente, ehrliche Informationen wirken besser als Versprechen.'] },
-  { id: 'verkehr', name: 'Verkehrsministerium', title: 'Verkehrsminister/in', color: '#818cf8', icon: 'verkehr',
+  { id: 'verkehr', name: 'Verkehrsministerium', title: 'Verkehrsminister/in', color: '#3B5BDB', icon: 'verkehr',
     desc: 'Verkehr: Elektromobilität, Ladeinfrastruktur, Bahn ausbauen.',
     ability: { id: 'smartcharging', name: 'Smart Charging', desc: 'E-Autos laden zeitversetzt: Strombedarf −4 EE für 120 Sekunden.' },
     intel: ['Elektromotoren wandeln rund 80–90 % der Energie in Bewegung um, Verbrenner nur 25–35 %.', 'Mehr E-Autos = mehr Strombedarf, aber deutlich weniger CO₂.'] },
-  { id: 'gebaeude', name: 'Gebäudeministerium', title: 'Wohnungs- & Gebäudeminister/in', color: '#f472b6', icon: 'gebaeude',
+  { id: 'gebaeude', name: 'Gebäudeministerium', title: 'Wohnungs- & Gebäudeminister/in', color: '#9C36B5', icon: 'gebaeude',
     desc: 'Haushalte & Gebäude: sanieren, dämmen, Energie sparen, Haushalte schützen.',
     ability: { id: 'sanierungsbonus', name: 'Sanierungsbonus', desc: 'Strombedarf dauerhaft −2 EE (kostet 1 Mrd €).' },
     intel: ['Jede eingesparte Einheit muss weder erzeugt, noch gespeichert, noch transportiert werden.', 'Ungedämmte Altbauten verlieren ein Vielfaches an Wärme gegenüber sanierten Gebäuden.'] },
-  { id: 'forschung', name: 'Forschungsministerium', title: 'Forschungsminister/in', color: '#c084fc', icon: 'forschung',
+  { id: 'forschung', name: 'Forschungsministerium', title: 'Forschungsminister/in', color: '#6741D9', icon: 'forschung',
     desc: 'Innovation: Technologien bewerten, Forschung finanzieren, neue Projekte freischalten.',
     ability: { id: 'durchbruch', name: 'Forschungsdurchbruch', desc: 'Alle Forschungsprojekte sind sofort abgeschlossen – ihre Technologien werden freigeschaltet.' },
     intel: ['Forschungsprojekte schalten neue Projekte für andere Ministerien frei.', 'Grüner Wasserstoff ist wertvoll, aber verlustreich: Strom → H₂ → Strom ≈ 30–40 % Wirkungsgrad.'] }
@@ -311,7 +311,7 @@ G.sol_site = (ctx, o = {}) => {
   // eindeutiger Sieger
   sites.forEach((s, i) => { if (i !== best && Math.abs(yieldOf(s) - yieldOf(sites[best])) < 600) s.shade = Math.min(30, s.shade + 10); });
   best = 0; sites.forEach((s, i) => { if (yieldOf(s) > yieldOf(sites[best])) best = i; });
-  return Object.assign(choice({ cat: 'Photovoltaik', title: o.analysis ? 'ANALYSE: Bester Solarstandort' : 'Solarstandort vergleichen', prompt: 'Welcher Standort liefert pro Jahr die meiste Solarenergie? Ertrag ∝ Einstrahlung × Fläche × (1 − Verschattung).',
+  return Object.assign(choice({ cat: 'Photovoltaik', title: o.analysis ? 'Analyse: Bester Solarstandort' : 'Solarstandort vergleichen', prompt: 'Welcher Standort liefert pro Jahr die meiste Solarenergie? Ertrag ∝ Einstrahlung × Fläche × (1 − Verschattung).',
     table: { head: ['Standort', 'Einstrahlung kWh/m²·a', 'Fläche (ha)', 'Verschattung'], rows: sites.map(s => [s.n, de(s.irr, 0), s.area, s.shade + ' %']) },
     options: sites.map(s => s.n), correct: best,
     explain: 'Berechnet: ' + sites.map(s => `${s.n}: ${de(yieldOf(s) / 1000)}`).join(' · ') + ' (relative Werte). Die Einstrahlung allein reicht nicht – auch Fläche und Verschattung zählen.' }), o.analysis ? { unlock: 'pv_pannonia', points: 15 } : {});
@@ -379,7 +379,7 @@ G.wind_site = (ctx, o = {}) => {
     { n: 'Mühlviertler Hochland', v: 5.4, prot: false }, { n: 'Inntal bei Kufstein', v: 3.9, prot: false }]).slice(0, 3);
   if (!base.some(b => !b.prot && b.v > 6)) base[0] = { n: 'Parndorfer Platte', v: 6.8, prot: false };
   let best = -1; base.forEach((b, i) => { if (!b.prot && (best < 0 || b.v > base[best].v)) best = i; });
-  return Object.assign(choice({ cat: 'Windenergie', title: o.analysis ? 'ANALYSE: Beste Windregion' : 'Windstandort wählen', prompt: 'Welcher Standort ist für einen neuen Windpark am besten geeignet? Beachte: Leistung ∝ v³ – und Schutzgebiete sind tabu.',
+  return Object.assign(choice({ cat: 'Windenergie', title: o.analysis ? 'Analyse: Beste Windregion' : 'Windstandort wählen', prompt: 'Welcher Standort ist für einen neuen Windpark am besten geeignet? Beachte: Leistung ∝ v³ – und Schutzgebiete sind tabu.',
     table: { head: ['Standort', 'Mittlere Windgeschw.', 'v³ (relativ)', 'Schutzgebiet'], rows: base.map(b => [b.n, de(b.v) + ' m/s', de(Math.pow(b.v, 3), 0), b.prot ? 'ja' : 'nein']) },
     options: base.map(b => b.n), correct: best,
     explain: 'Der windstärkste Standort ohne Schutzstatus gewinnt. Schon kleine Unterschiede in der Windgeschwindigkeit bedeuten wegen v³ große Unterschiede im Ertrag.' }), o.analysis ? { unlock: 'w_parndorf2', points: 15 } : { mitigate: 1 });
@@ -429,7 +429,7 @@ G.hyd_turbine = () => {
 G.hyd_compare = (ctx, o = {}) => {
   const rivers = shuffle([{ n: 'Donau bei Ybbs', Q: 1900, h: 11 }, { n: 'Speicher Kaprun', Q: 80, h: 360 }, { n: 'Mur bei Graz', Q: 130, h: 9 }, { n: 'Enns bei Steyr', Q: 200, h: 14 }]).slice(0, 3);
   let best = 0; rivers.forEach((r, i) => { if (r.Q * r.h > rivers[best].Q * rivers[best].h) best = i; });
-  return Object.assign(choice({ cat: 'Wasserkraft', title: o.analysis ? 'ANALYSE: Wasserkraftpotenzial' : 'Wassermengen analysieren', prompt: 'Welcher Standort hat die größte mögliche Leistung? (P ∝ Wassermenge Q × Fallhöhe h)',
+  return Object.assign(choice({ cat: 'Wasserkraft', title: o.analysis ? 'Analyse: Wasserkraftpotenzial' : 'Wassermengen analysieren', prompt: 'Welcher Standort hat die größte mögliche Leistung? (P ∝ Wassermenge Q × Fallhöhe h)',
     table: { head: ['Standort', 'Q (m³/s)', 'h (m)', 'Q · h'], rows: rivers.map(r => [r.n, de(r.Q, 0), r.h, '?']) },
     options: rivers.map(r => r.n), correct: best,
     explain: 'Q · h: ' + rivers.map(r => `${r.n} = ${de(r.Q * r.h, 0)}`).join(' · ') + '. Viel Wasser kann wenig Fallhöhe ausgleichen – und umgekehrt.' }), o.analysis ? { unlock: 'h_turbinen', points: 15 } : {});
@@ -451,7 +451,7 @@ G.sto_compare = (ctx, o = {}) => {
     ['Welcher Speicher eignet sich für eine Netzschwankung, die in Millisekunden ausgeglichen werden muss?', 0],
     ['Welcher Speicher kann am günstigsten große Energiemengen für viele Stunden bereitstellen?', 1],
     ['Welcher Speicher hat den höchsten Wirkungsgrad (Strom rein → Strom raus)?', 0]]);
-  return Object.assign(choice({ cat: 'Speicherung', title: o.analysis ? 'ANALYSE: Speichertechnologien' : 'Speicher vergleichen', prompt: q[0],
+  return Object.assign(choice({ cat: 'Speicherung', title: o.analysis ? 'Analyse: Speichertechnologien' : 'Speicher vergleichen', prompt: q[0],
     table: { head: ['', 'Lithium-Batterie', 'Pumpspeicher', 'Wasserstoff'], rows: [['Wirkungsgrad', '90 %', '78 %', '35 %'], ['Reaktionszeit', 'Millisekunden', 'Minuten', 'Minuten'], ['Kosten je kWh Speicher', 'hoch', 'niedrig', 'sehr niedrig'], ['Typische Dauer', '1–4 h', '6–12 h', 'Wochen']] },
     options: ['Lithium-Batterie', 'Pumpspeicher', 'Wasserstoff'], correct: q[1],
     explain: 'Batterien: schnell und effizient, aber teuer für große Mengen. Pumpspeicher: bewährt und günstig für Stunden. Wasserstoff: saisonal, aber hohe Verluste.' }), o.analysis ? { unlock: 's_burgenland', points: 15 } : {});
@@ -507,7 +507,7 @@ G.grid_bottleneck = (ctx, o = {}) => {
   }
   const items = sel.map(l => ({ id: l.id, label: `${l.name}: Last ${de(l.load)} / Kapazität ${de(l.cap)} EE`, line: l.id }));
   const sol = sel.filter(l => l.load > l.cap).map(l => l.id);
-  return Object.assign({ type: 'multi', cat: 'Stromnetz', title: o.analysis ? 'ANALYSE: Netzengpässe finden' : 'Netzengpässe erkennen', prompt: 'Markiere ALLE Leitungen, die überlastet sind (Last größer als Kapazität). Diese Engpässe gefährden die Netzstabilität.', items, map: true, solution: sol,
+  return Object.assign({ type: 'multi', cat: 'Stromnetz', title: o.analysis ? 'Analyse: Netzengpässe finden' : 'Netzengpässe erkennen', prompt: 'Markiere ALLE Leitungen, die überlastet sind (Last größer als Kapazität). Diese Engpässe gefährden die Netzstabilität.', items, map: true, solution: sol,
     explain: 'Überlastete Leitungen: ' + (sol.length ? sel.filter(l => l.load > l.cap).map(l => l.name).join(', ') : 'keine') + '. Engpässe löst man mit Netzausbau, Speichern nahe der Erzeugung oder Lastverschiebung.' }, o.analysis ? { points: 15 } : {});
 };
 
@@ -523,7 +523,7 @@ function makeGraph(n) {
   const names = shuffle(['Umspannwerk Nord', 'UW Süd', 'UW Ost', 'UW West', 'UW Mitte', 'UW Tal', 'UW Berg', 'UW See']);
   const nodes = pos.map((p, i) => ({ id: 'n' + i, label: names[i].replace('Umspannwerk ', 'UW '), x: p[0] + rint(-10, 10), y: p[1] + rint(-10, 10) }));
   const edges = []; const has = {};
-  const add = (a, b) => { const k = a < b ? a + b : b + a; if (has[k] || a === b) return; has[k] = 1; edges.push({ id: 'e' + edges.length, a: 'n' + a, b: 'n' + b, cost: rint(1, 6) }); };
+  const add = (a, b) => { const k = Math.min(a, b) + '-' + Math.max(a, b); if (has[k] || a === b) return; has[k] = 1; edges.push({ id: 'e' + edges.length, a: 'n' + a, b: 'n' + b, cost: rint(1, 6) }); };
   for (let i = 1; i < n; i++) add(i, rint(0, i - 1));
   for (let k = 0; k < n; k++) { const a = rint(0, n - 1), b = rint(0, n - 1); const d = Math.hypot(pos[a][0] - pos[b][0], pos[a][1] - pos[b][1]); if (d < 200) add(a, b); }
   return { nodes, edges };
@@ -545,8 +545,11 @@ G.grid_repair = (ctx) => {
   usable.forEach(e => { parent[f(e.a)] = f(e.b); });
   const roots = new Set(g.nodes.map(n => f(n.id)));
   if (roots.size > 1) { // Ersatzleitung hinzufügen
-    const r = [...roots]; const a = g.nodes.find(n => f(n.id) === r[0]), b = g.nodes.find(n => f(n.id) === r[1]);
-    g.edges.push({ id: 'e' + g.edges.length, a: a.id, b: b.id, cost: rint(3, 7), label: 'Ersatz' });
+    const r = [...roots]; const A = g.nodes.filter(n => f(n.id) === r[0]), B = g.nodes.filter(n => f(n.id) === r[1]);
+    const taken = new Set(g.edges.map(e => [e.a, e.b].sort().join('-')));
+    let pair = null; A.forEach(a => B.forEach(b => { if (!pair && !taken.has([a.id, b.id].sort().join('-'))) pair = [a, b]; }));
+    if (!pair) { broken.broken = false; const other = g.edges.find(e => e !== broken); if (other) other.broken = true; return G.grid_repair(ctx); }
+    g.edges.push({ id: 'e' + g.edges.length, a: pair[0].id, b: pair[1].id, cost: rint(3, 7), label: 'Ersatz' });
   }
   const budget = mst(g.nodes, g.edges.filter(e => !e.broken));
   const lineName = ctx.event && ctx.event.lineName ? ctx.event.lineName : 'Hochspannungsleitung';
@@ -588,7 +591,7 @@ G.fin_budget = (ctx, o = {}) => {
   const b = Math.round(ctx.sim.budget * 2) / 2;
   const pool = shuffle(ctx.projects.filter(p => p.cost > 0)).slice(0, 3);
   const sum = pool.reduce((a, p) => a + p.cost, 0);
-  return Object.assign({ type: 'number', cat: 'Budget', title: o.analysis ? 'ANALYSE: Budget planen' : 'Budget berechnen', prompt: `Aktuelles Staatsbudget: ${de(b)} Mrd €. Folgende Projekte sind geplant: ${pool.map(p => `${p.name} (${de(p.cost)} Mrd €)`).join(', ')}. Wie viel Budget bleibt übrig, wenn alle umgesetzt werden? (negativ = Schulden)`, unit: 'Mrd €', solution: b - sum, tol: 0.05, attempts: 2,
+  return Object.assign({ type: 'number', cat: 'Budget', title: o.analysis ? 'Analyse: Budget planen' : 'Budget berechnen', prompt: `Aktuelles Staatsbudget: ${de(b)} Mrd €. Folgende Projekte sind geplant: ${pool.map(p => `${p.name} (${de(p.cost)} Mrd €)`).join(', ')}. Wie viel Budget bleibt übrig, wenn alle umgesetzt werden? (negativ = Schulden)`, unit: 'Mrd €', solution: b - sum, tol: 0.05, attempts: 2,
     explain: `${de(b)} − ${de(sum)} = ${de(b - sum)} Mrd €. ${b - sum < 0 ? 'Das wären Schulden – priorisieren!' : 'Finanzierbar.'}` }, o.analysis ? { points: 15 } : {});
 };
 
@@ -678,7 +681,7 @@ G.env_measure = () => {
 G.ind_demand = (ctx, o = {}) => {
   const d = shuffle([['Stahl & Eisen', 22], ['Chemie', 14], ['Papier & Zellstoff', 16], ['Lebensmittel', 7], ['Maschinenbau', 9], ['Glas & Keramik', 6]]).slice(0, 4);
   let best = 0; d.forEach((x, i) => { if (x[1] > d[best][1]) best = i; });
-  return Object.assign(choice({ cat: 'Industrie', title: o.analysis ? 'ANALYSE: Energiebedarf der Industrie' : 'Industriebedarf analysieren', prompt: 'Wo bringt ein Effizienzprogramm die größte absolute Einsparung, wenn überall 10 % gespart werden?',
+  return Object.assign(choice({ cat: 'Industrie', title: o.analysis ? 'Analyse: Energiebedarf der Industrie' : 'Industriebedarf analysieren', prompt: 'Wo bringt ein Effizienzprogramm die größte absolute Einsparung, wenn überall 10 % gespart werden?',
     table: { head: ['Branche', 'Energiebedarf (TWh/Jahr)'], rows: d.map(x => [x[0], x[1]]) },
     options: d.map(x => x[0]), correct: best,
     explain: `10 % von ${d[best][1]} TWh = ${de(d[best][1] / 10)} TWh. Energieintensive Branchen (Stahl, Papier, Chemie) sind die größten Hebel.`, mitigate: 1 }), o.analysis ? { unlock: 'i_abwaerme', points: 15 } : {});
@@ -753,7 +756,7 @@ G.heat_sort = () => {
 G.heat_compare = (ctx, o = {}) => {
   const h = [['Ölkessel', 300], ['Gasbrennwertkessel', 250], ['Wärmepumpe (Strommix Österreich)', 40], ['Pelletskessel', 35]];
   const items = itemsOf(h.map(x => x[0]));
-  return Object.assign({ type: 'order', cat: 'Wärme', title: o.analysis ? 'ANALYSE: Heizsysteme vergleichen' : 'Heizsysteme vergleichen', prompt: 'Sortiere nach CO₂-Ausstoß pro kWh Wärme – vom höchsten (oben) zum niedrigsten (unten).', items: shuffle(items), solution: items.map(i => i.id),
+  return Object.assign({ type: 'order', cat: 'Wärme', title: o.analysis ? 'Analyse: Heizsysteme vergleichen' : 'Heizsysteme vergleichen', prompt: 'Sortiere nach CO₂-Ausstoß pro kWh Wärme – vom höchsten (oben) zum niedrigsten (unten).', items: shuffle(items), solution: items.map(i => i.id),
     explain: 'Richtwerte (g CO₂/kWh Wärme): Öl ≈ 300, Gas ≈ 250, Wärmepumpe ≈ 40 (abhängig vom Strommix), Pellets ≈ 35. Der Umstieg von Öl auf Wärmepumpe spart rund 85 %.' }, o.analysis ? { unlock: 'wa_wp', points: 15 } : {});
 };
 
@@ -861,7 +864,7 @@ G.com_myth = () => {
 G.com_poll = (ctx, o = {}) => {
   const n = pick([800, 1000, 1200, 1500]), pct = pick([55, 62, 68, 72]);
   const yes = Math.round(n * pct / 100);
-  return Object.assign({ type: 'number', cat: 'Kommunikation', title: o.analysis ? 'ANALYSE: Umfrage auswerten' : 'Umfrage auswerten', prompt: `In einer Umfrage unterstützen ${yes} von ${n} Befragten den Ausbau der Windkraft. Wie viel Prozent sind das? (auf ganze Prozent runden)`, unit: '%', solution: Math.round(yes / n * 100), tol: 0.6, attempts: 2,
+  return Object.assign({ type: 'number', cat: 'Kommunikation', title: o.analysis ? 'Analyse: Umfrage auswerten' : 'Umfrage auswerten', prompt: `In einer Umfrage unterstützen ${yes} von ${n} Befragten den Ausbau der Windkraft. Wie viel Prozent sind das? (auf ganze Prozent runden)`, unit: '%', solution: Math.round(yes / n * 100), tol: 0.6, attempts: 2,
     explain: `${yes} / ${n} = ${de(yes / n * 100, 1)} % ≈ ${Math.round(yes / n * 100)} %.` }, o.analysis ? { points: 15 } : {});
 };
 
@@ -877,7 +880,7 @@ G.kz_problem = (ctx, o = {}) => {
   let best = 0; gaps.forEach((g, i) => { if (g[1] > gaps[best][1]) best = i; });
   const all = gaps[best][1] <= 0;
   const options = gaps.map(g => g[0]).concat(['Alle Ziele im grünen Bereich']);
-  return Object.assign(choice({ cat: 'Strategie', title: o.analysis ? 'ANALYSE: Lagebild der Regierung' : 'Lagebild: größtes Problem', prompt: 'Vergleiche die aktuellen Werte mit den Zielen. Wo ist die (relative) Abweichung vom Ziel am größten?',
+  return Object.assign(choice({ cat: 'Strategie', title: o.analysis ? 'Analyse: Lagebild der Regierung' : 'Lagebild: größtes Problem', prompt: 'Vergleiche die aktuellen Werte mit den Zielen. Wo ist die (relative) Abweichung vom Ziel am größten?',
     table: { head: ['Kennzahl', 'Aktuell', 'Ziel'], rows: [['Erneuerbaren-Anteil', de(s.renewShare, 0) + ' %', '≥ ' + goal.renew + ' %'], ['CO₂-Index', de(s.co2, 0), '≤ ' + goal.co2], ['Netzstabilität', de(s.stability, 0) + ' %', '≥ ' + goal.stability + ' %'], ['Budget', de(s.budget) + ' Mrd €', '≥ 0'], ['Zufriedenheit', de(s.satisfaction, 0) + ' %', '≥ ' + goal.satisfaction + ' %']] },
     options, correct: all ? 5 : best,
     explain: 'Relative Abweichung = (Ziel − Ist) / Ziel. ' + (all ? 'Alle Werte erfüllen derzeit die Ziele.' : `Größte Lücke: ${gaps[best][0]}. Hier sollte die Regierung jetzt ansetzen – sprich die zuständigen Ministerien an!`) }), o.analysis ? { points: 15 } : {});
@@ -1089,6 +1092,7 @@ const FOCUS = { erzeugung: ['erzeugung'], netzspeicher: ['netz', 'speicher'], ef
 const FOCUS_NAMES = { erzeugung: 'Erneuerbare Erzeugung', netzspeicher: 'Netze & Speicher', effizienz: 'Effizienz, Wärme & Verkehr', gesellschaft: 'Bevölkerung & Innovation' };
 
 const r1 = x => Math.round(x * 10) / 10;
+const deDec = str => String(str).replace(/(\d)\.(\d)/g, '$1,$2');
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const now = () => Date.now();
 
@@ -1163,6 +1167,11 @@ class Game {
       task: null, queue: [], done: 0, correct: 0, streak: 0, bestStreak: 0, crisisCorrect: 0, approvalsCorrect: 0, msgsSent: 0, votesCast: 0, built: 0, builtAtSecret: 0,
       recentGens: [], help: false, abilityUsed: false, secret: null, feedback: null, intel: [], analysisTries: 0, lastMsgAt: 0, taskSince: this.s.elapsed };
     this.s.order.push(id);
+    if (this.s.status !== 'lobby') {
+      const np = this.s.players[id];
+      np.intel = MIN_BY_ID[ministry].intel.slice(); np.lastAction = this.s.elapsed; np.taskSince = this.s.elapsed;
+      if (this.s.phaseIdx >= 4) np.secret = TK.pick(D.SECRET_MISSIONS).key;
+    }
     this.log(`${name} ist beigetreten (${MIN_BY_ID[ministry].title}).`);
     this.fx('join', 'display');
     this.dirty = true;
@@ -1241,6 +1250,9 @@ class Game {
 
   onPhase(id) {
     const s = this.s, sc = this.scale;
+    // Noch nicht ausgelöste Ereignisse aus früheren Phasen verfallen (z. B. nach einem Phasensprung)
+    s.events.scheduled.forEach(e => { if (!e.done && e.phase !== undefined && e.phase < s.phaseIdx) e.done = true; });
+    const push = (at, def) => s.events.scheduled.push({ at, def, phase: s.phaseIdx });
     this.tick_(`Phase: ${this.phase().name}`, 'phase');
     this.fx('phase', 'all', this.phase().name);
     if (id === 'analyse') {
@@ -1250,22 +1262,22 @@ class Game {
       s.projectsOpen = true;
       this.tick_('Die Ministerien können jetzt Projekte beantragen. Achtet auf Budget, Netz und Umwelt!', 'good');
       this.fx('say', 'display', 'Erste Regierungsrunde. Die Ministerien können jetzt Projekte beantragen. Jedes Projekt braucht Zustimmung anderer Ministerien.');
-      s.events.scheduled.push({ at: s.elapsed + 200 * sc, def: Math.random() < 0.5 ? 'industrie' : 'preise' });
+      push(s.elapsed + 200 * sc, Math.random() < 0.5 ? 'industrie' : 'preise');
     } else if (id === 'krisen') {
       this.fx('say', 'display', 'Achtung. Phase vier: Die Kabinettskrisen. Unvorhersehbare Ereignisse stellen die Regierung auf die Probe.');
       const first = TK.pick(['dunkelflaute', 'leitung', 'kaelte']);
       const second = TK.pick(['preise', 'protest', 'cyber', 'hochwasser', 'hitze'].filter(x => !s.events.history.some(h => h.def === x)));
-      s.events.scheduled.push({ at: s.elapsed + 70 * sc, def: first });
-      s.events.scheduled.push({ at: s.elapsed + 290 * sc, def: second || 'cyber' });
+      push(s.elapsed + 70 * sc, first);
+      push(s.elapsed + 290 * sc, second || 'cyber');
     } else if (id === 'runde2') {
       this.fx('say', 'display', 'Zweite Regierungsrunde. Die Regierung wird mit ihren Entscheidungen konfrontiert. Jedes Ministerium erhält eine geheime Zusatzmission.');
       const pool = TK.shuffle(D.SECRET_MISSIONS);
       this.playersArr().forEach((p, i) => { p.secret = pool[i % pool.length].key; p.builtAtSecret = p.built; p.intel.unshift('Neue geheime Mission erhalten – siehe Reiter „Mission“.'); });
       const built = Object.keys(s.projects).filter(k => s.projects[k].status === 'built');
       const hasWind = built.some(k => PROJ_BY_ID[k].map === 'wind');
-      const used = s.events.history.map(h => h.def);
+      const used = s.events.history.map(h => h.def).concat(s.events.scheduled.filter(e => !e.done).map(e => e.def));
       const cand = (hasWind && !used.includes('protest')) ? 'protest' : TK.pick(['hitze', 'kaelte', 'hochwasser', 'cyber', 'dunkelflaute'].filter(x => !used.includes(x))) || 'hitze';
-      s.events.scheduled.push({ at: s.elapsed + 220 * sc, def: cand });
+      push(s.elapsed + 220 * sc, cand);
     } else if (id === 'finalkrise') {
       s.events.scheduled.forEach(e => e.done = true);
       this.startEvent('final');
@@ -1372,7 +1384,7 @@ class Game {
     c.stability = 40;
     c.blackoutRegion = TK.pick(['O', 'St', 'K', 'N', 'S', 'T', 'B']);
     c.blackoutUntil = this.s.elapsed + 25;
-    this.tick_(`BLACKOUT in ${MAP.STATES[c.blackoutRegion].name}! Strommangel und instabiles Netz haben zu einem regionalen Stromausfall geführt.`, 'alert');
+    this.tick_(`Blackout in ${MAP.STATES[c.blackoutRegion].name}! Strommangel und instabiles Netz haben zu einem regionalen Stromausfall geführt.`, 'alert');
     this.fx('blackout', 'all');
     this.fx('say', 'display', 'Achtung. Blackout in ' + MAP.STATES[c.blackoutRegion].name + '.');
   }
@@ -1495,7 +1507,7 @@ class Game {
       this.fx('wrong', p.id);
       if (t.analysis) {
         p.analysisTries++;
-        if (p.analysisTries < 2) { const nt = this.makeTask(p, t.gen, { analysis: true }); if (nt) { nt.title = 'Nachanalyse: ' + nt.title.replace('ANALYSE: ', ''); p.queue.unshift(nt); fb.extra += 'Du bekommst gleich eine zweite Chance für die Analyse.'; } }
+        if (p.analysisTries < 2) { const nt = this.makeTask(p, t.gen, { analysis: true }); if (nt) { nt.title = 'Nachanalyse: ' + nt.title.replace('Analyse: ', ''); p.queue.unshift(nt); fb.extra += 'Du bekommst gleich eine zweite Chance für die Analyse.'; } }
         else if (t.unlock) { this.unlock(t.unlock, 'Verwaltung'); fb.extra += 'Die Verwaltung hat das Projekt trotzdem freigegeben.'; }
       }
     }
@@ -1733,7 +1745,7 @@ class Game {
     e.required = Math.max(3, r1(req * (defId === 'final' ? 1.0 : 0.8)));
     if (defId === 'rescue') e.required = 999;
     if (def.vote) this.startVote({ kind: 'event', ref: e.id, title: def.vote.title, text: def.text, options: def.vote.options });
-    this.tick_(`KRISE: ${def.name} – ${def.text}`, 'alert');
+    this.tick_(`Krise: ${def.name}. ${def.text}`, 'alert');
     this.fx('crisis', 'all', def.name);
     this.fx('say', 'display', 'Achtung, Krisenmeldung. ' + def.name + '. ' + e.text);
     this.dirty = true;
@@ -1791,7 +1803,7 @@ class Game {
         const ps = s.projects[r.project];
         if (ps.status === 'building') ps.buildEnd = T + (ps.buildEnd - T) * 0.5;
         const v = Object.values(s.votes).find(x => x.kind === 'project' && x.ref === r.id && x.status === 'open');
-        if (v) { v.status = 'closed'; v.result = 0; v.counts = []; this.startBuild(r); ps.buildEnd = T + (ps.buildEnd - T) * 0.5; }
+        if (v) { v.status = 'closed'; v.result = 0; v.counts = [1, 0]; this.startBuild(r); }
         msg = `Regierungspriorität für „${PROJ_BY_ID[r.project].name}“`; break;
       }
       case 'dachoffensive': c.solarCap += 3; c.budget -= 1; c.invested += 1; msg = 'Dachoffensive: +3 EE Solar'; break;
@@ -1900,7 +1912,8 @@ class Game {
   }
 
   /* ===================== Finale ===================== */
-  goalList() {
+  goalList() { return this.goalListRaw().map(x => Object.assign(x, { value: deDec(x.value) })); }
+  goalListRaw() {
     const g = this.goals(), sim = this.s.sim, c = this.s.country;
     return [
       { id: 'supply', label: 'Energieversorgung gesichert', ok: sim.deficit === 0 && sim.security >= 40, value: sim.deficit === 0 ? `kein Mangel, Sicherheit ${Math.round(sim.security)} %` : `Mangel ${sim.deficit} EE` },
@@ -1920,7 +1933,7 @@ class Game {
     const ok = met >= this.diff.need && s.final.crisisScore >= 0.5;
     s.final.minOk = ok;
     this.fx('say', 'display', `Regierungsbericht. ${met} von ${goals.length} Regierungszielen wurden erreicht. Die finale Krise wurde zu ${Math.round(s.final.crisisScore * 100)} Prozent bewältigt.`);
-    if (ok) { this.tick_(`Regierungsbericht: ${met}/6 Ziele erreicht – die finale Mission ist freigeschaltet!`, 'good'); this.startFinal(); }
+    if (ok) { this.tick_(`Regierungsbericht: ${met} von 6 Zielen erreicht – die finale Mission ist freigeschaltet!`, 'good'); this.startFinal(); }
     else {
       const required = Math.max(6, Math.round(this.playersArr().length * 1.2));
       s.final.rescue = { progress: 0, required };
@@ -1950,7 +1963,7 @@ class Game {
     s.final.stations = stations; s.final.status = 'active'; s.final.start = s.elapsed;
     this.playersArr().forEach(p => { p.task = null; p.queue = []; });
     s.events.active.slice().forEach(e => this.endEvent(e.id, false));
-    this.tick_('FINALE MISSION: Jede Station berechnet eine Ziffer des Escape-Codes. Die Informationen sind auf eure Laptops verteilt – sprecht euch ab!', 'phase');
+    this.tick_('Finale Mission: Jede Station berechnet eine Ziffer des Escape-Codes. Die Informationen sind auf eure Laptops verteilt – sprecht euch ab!', 'phase');
     this.fx('final', 'all');
     this.fx('say', 'display', 'Die finale Mission ist freigeschaltet. Jede Station berechnet eine Ziffer des Escape-Codes. Die Informationen sind auf eure Laptops verteilt. Nur gemeinsam findet ihr die Lösung.');
     this.dirty = true;
@@ -1985,7 +1998,7 @@ class Game {
     const code = s.final.stations.map(x => x.digit).join('');
     s.final.code = code;
     s.results = this.results();
-    this.tick_(`MISSION ERFÜLLT! Der Escape-Code lautet ${code.split('').join(' ')}.`, 'good');
+    this.tick_(`Mission erfüllt! Der Escape-Code lautet ${code.split('').join(' ')}.`, 'good');
     this.fx('victory', 'all');
     this.fx('say', 'display', 'Mission erfüllt. Österreich hat die Energiewende gemeistert. Der Escape-Code lautet ' + code.split('').join(', ') + '.');
     this.dirty = true;
@@ -2111,7 +2124,7 @@ class Game {
       timer: this.playerTimer(), sim: this.playerSim(), goals: this.goals(), projectsOpen: s.projectsOpen,
       task: this.sanitizeTask(p.task), feedback: p.feedback, queue: p.queue.length,
       projects: mine, inbox, votes, messages: msgs, intel: p.intel.slice(0, 12),
-      mission: Object.assign({ text: D.MISSIONS[p.ministry].text }, ms, { awarded: !!p.missionDone }), secret: sec ? Object.assign(sec, { awarded: !!p.secretDone }) : null,
+      mission: Object.assign({ text: D.MISSIONS[p.ministry].text }, ms, { prog: deDec(ms.prog), awarded: !!p.missionDone }), secret: sec ? Object.assign(sec, { prog: deDec(sec.prog), awarded: !!p.secretDone }) : null,
       events: s.events.active.map(e => this.eventView(e)), ticker: s.ticker.slice(-8), controls, final,
       directory: this.playersArr().map(x => ({ ministry: x.ministry, name: MIN_BY_ID[x.ministry].name, player: x.name, color: MIN_BY_ID[x.ministry].color })),
       fx: s.fx.filter(f => f.to === 'all' || f.to === p.id).slice(-8), config: { ttsOn: s.config.ttsOn }
@@ -2158,4 +2171,4 @@ module.exports = { Game, freshState, PROJ_BY_ID, MIN_BY_ID };
 
 };
 function req(n){if(cache[n])return cache[n].exports;var m={exports:{}};cache[n]=m;defs[n].call(m.exports,m,m.exports,req);return m.exports;}
-window.OE=req("./engine");window.OE.MAPDATA=req("../public/js/mapdata");window.OE.DATA=req("./data");})();
+window.OE=req("./engine");window.OE.MAPDATA=req("../public/js/mapdata");window.OE.DATA=req("./data");window.OE.TASKS=req("./tasks");})();

@@ -97,10 +97,15 @@
     let displayCb = null;
     window.oeDisplaySource = cb => { displayCb = cb; cb(game.displayView()); };
     // ---------- Takt ----------
-    setInterval(() => { try { game.tick(1); } catch (e) { console.error('Tick-Fehler', e); } }, 1000);
+    // Takt über einen Worker: läuft auch weiter, wenn dieses Fenster verdeckt ist (Browser drosseln sonst Zeitgeber)
+    let lastTick = Date.now(), lastPing = Date.now();
     let lastNet = 0, netDirty = true, lastAdmin = 0;
-    setInterval(() => {
+    const loop = () => {
       const now = Date.now();
+      let steps = 0;
+      while (now - lastTick >= 1000 && steps < 15) { try { game.tick(1); } catch (e) { console.error('Tick-Fehler', e); } lastTick += 1000; steps++; }
+      if (now - lastTick > 15000) lastTick = now;
+      if (now - lastPing > 15000) { lastPing = now; mqs.forEach(m => m.ping()); }
       // Online-Status aus den Lebenszeichen
       const live = new Set(); clients.forEach((c, cid) => { if (now - c.last < 12000 && c.pid) live.add(c.pid); if (now - c.last > 60000) clients.delete(cid); });
       game.playersArr().forEach(p => { const on = live.has(p.id); if (p.connected !== on) { p.connected = on; game.dirty = true; } });
@@ -125,14 +130,16 @@
           else c.mq.publish(NET.topicClient(code, cid), e.live);
         });
       }
-    }, 150);
+    };
+    let worker = null;
+    try { worker = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},150)'], { type: 'text/javascript' }))); worker.onmessage = loop; } catch (e) { setInterval(loop, 150); }
     setInterval(() => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ code, state: game.s, savedAt: Date.now() })); } catch (e) { } }, 3000);
     window.addEventListener('beforeunload', (e) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ code, state: game.s, savedAt: Date.now() })); } catch (x) { } if (game.s.status === 'running') { e.preventDefault(); e.returnValue = ''; } });
     // ---------- Leiste ----------
     function drawBar() {
       const bar = document.getElementById('hostbar'); if (!bar || !mqs) return;
       const ok = status.filter(s => s === 'open').length;
-      bar.innerHTML = `<span class="tag" style="font-size:14px">Code <b style="font-size:18px;letter-spacing:.12em;color:#fff;margin-left:6px">${esc(code)}</b></span><span class="tag ${ok ? 'green' : 'red'}" title="${brokers.map((b, i) => b + ': ' + status[i]).join('\n')}">${ok ? '● online' : '● keine Verbindung'}</span><button class="btn sm blue" id="openAdmin">Steuerung öffnen</button>`;
+      bar.innerHTML = `<span class="tag" style="font-size:14px">Code <b style="font-size:18px;letter-spacing:.1em;color:var(--ink);margin-left:6px">${esc(code)}</b></span><span class="tag ${ok ? 'green' : 'red'}" title="${brokers.map((b, i) => b + ': ' + status[i]).join('\n')}">${ok ? '● online' : '● keine Verbindung'}</span><button class="btn sm blue" id="openAdmin">Steuerung öffnen</button>`;
       document.getElementById('openAdmin').onclick = () => window.open('admin.html?code=' + encodeURIComponent(code) + (qs.get('broker') ? '&broker=' + encodeURIComponent(qs.get('broker')) : ''), 'oe2040admin', 'width=1400,height=900');
     }
     drawBar();

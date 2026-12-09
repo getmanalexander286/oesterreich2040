@@ -33,7 +33,7 @@
       ws.binaryType = 'arraybuffer'; this.ws = ws; this.buf = new Uint8Array(0);
       this._to = setTimeout(() => { if (this.state !== 'open') { try { ws.close(); } catch (e) { } this._fail(); } }, 7000);
       ws.onopen = () => {
-        const flags = 0x02, keep = 40;
+        const flags = 0x02, keep = 90;
         ws.send(packet(0x10, [mstr('MQTT'), u8([4, flags, keep >> 8, keep & 255]), mstr(this.clientId)]));
       };
       ws.onmessage = (ev) => this._data(new Uint8Array(ev.data));
@@ -80,6 +80,7 @@
       try { this.ws.send(packet(0x30, [mstr(topic), TE.encode(payload)])); return true; } catch (e) { return false; }
     }
     onMessage(fn) { this.handlers.push(fn); }
+    ping() { if (this.state === 'open') { try { this.ws.send(u8([0xC0, 0])); } catch (e) { } } }
   }
 
   function brokersFromUrl() {

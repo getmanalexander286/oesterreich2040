@@ -1,5 +1,6 @@
 /* Lehrer-Dashboard */
 (function () {
+  const ST = { pending: 'offen', approved: 'genehmigt', rejected: 'abgelehnt', building: 'im Bau', built: 'fertig', locked: 'gesperrt', available: 'verfügbar', discarded: 'verworfen', requested: 'beantragt' };
   let key = sessionStorage.getItem('oe_admin') || '', A = null, cfgLoaded = false, selInit = false;
   async function login() {
     if (window.oeAdminCmd) { key = 'lokal'; startLocal(); return; }
@@ -36,7 +37,7 @@
     $('#finStart').onclick = () => { if (confirm('Finale Mission jetzt starten?')) cmd({ type: 'startFinal' }); };
     $('#finRescue').onclick = () => cmd({ type: 'rescueBoost' });
     $('#projGo').onclick = () => cmd({ type: 'unlock', id: $('#projSel').value });
-    $('#resetBtn').onclick = () => { if (confirm('Wirklich ALLES zurücksetzen? Alle Spieler müssen neu beitreten.')) { cmd({ type: 'reset' }).then(() => { cfgLoaded = false; }); } };
+    $('#resetBtn').onclick = () => { if (confirm('Wirklich alles zurücksetzen? Alle Spieler müssen neu beitreten.')) { cmd({ type: 'reset' }).then(() => { cfgLoaded = false; }); } };
   }
   function render() {
     const t = A.timer, s = A.sim || {};
@@ -58,9 +59,9 @@
     }
     const hk = JSON.stringify(A.playersFull.map(p => p.ministry));
     if ($('#hintTo').dataset.k !== hk) { $('#hintTo').dataset.k = hk; $('#hintTo').innerHTML = `<option value="all">An alle (auch Beamer)</option>` + A.playersFull.map(p => `<option value="${p.ministry}">${esc(p.mname)} – ${esc(p.name)}</option>`).join(''); }
-    $('#phaseInfo').innerHTML = t.status === 'lobby' ? 'Das Spiel hat noch nicht begonnen.' : `Phase ${t.phaseIdx + 1}: <b>${esc(t.phase)}</b> · noch ${mmss(t.phaseRemaining)} · Periode ${t.period}/${t.periods}`;
+    $('#phaseInfo').innerHTML = t.status === 'lobby' ? 'Das Spiel hat noch nicht begonnen.' : `Phase ${t.phaseIdx + 1}: <b>${esc(t.phase)}</b>, noch ${mmss(t.phaseRemaining)}, Periode ${t.period}/${t.periods}`;
     // Ereignisse
-    $('#evInfo').innerHTML = (A.events.length ? A.events.map(e => `<div class="kv"><span>${ICON('krise')} ${esc(e.name)}</span><b>${e.pct}% · ${mmss(e.remaining)}</b></div>`).join('') : '<div class="muted">Keine aktive Krise.</div>') + (A.scheduled.length ? `<div class="tiny muted" style="margin-top:6px">Geplant: ${A.scheduled.map(x => `${esc(x.name)} bei ${mmss(x.at)}`).join(' · ')}</div>` : '');
+    $('#evInfo').innerHTML = (A.events.length ? A.events.map(e => `<div class="kv"><span>${ICON('krise')} ${esc(e.name)}</span><b>${e.pct} %, ${mmss(e.remaining)}</b></div>`).join('') : '<div class="muted">Keine aktive Krise.</div>') + (A.scheduled.length ? `<div class="tiny muted" style="margin-top:6px">Geplant: ${A.scheduled.map(x => `${esc(x.name)} bei ${mmss(x.at)}`).join(', ')}</div>` : '');
     // Spieler
     const mins = A.ministries;
     $('#players').innerHTML = `<tr><th>Name</th><th>ID</th><th>Ministerium</th><th>Online</th><th>Aktuelle Aufgabe</th><th>seit</th><th>Leerlauf</th><th>Gelöst</th><th>AP</th><th>Punkte</th><th>Anträge</th><th>Ziel</th><th>Aktionen</th></tr>` +
@@ -80,20 +81,20 @@
     else $('#country').innerHTML = '<p class="muted">Startet mit dem Spiel.</p>';
     // Anträge
     $('#reqs').innerHTML = (A.requests.length ? A.requests.map(r => `<div class="proj"><div class="row"><b class="grow">${esc(r.project)}</b><span class="tag">${Math.round(r.age)} s</span></div><div class="tiny muted">von ${esc(r.from)}</div><div class="steps">${r.approvals.map(a => `<span class="tag ${a.status === 'ja' ? 'green' : a.status === 'nein' ? 'red' : 'amber'}">${esc(a.name)}</span>`).join('')}</div>${r.status === 'pending' ? `<button class="btn sm" style="margin-top:6px" data-force="${r.id}">Genehmigung erzwingen</button>` : ''}</div>`).join('') : '<p class="muted small">Keine offenen Anträge.</p>') +
-      A.votesAll.map(v => `<div class="proj" style="border-color:var(--blue)"><b>${esc(v.title)}</b><div class="small">${v.options.map((o, i) => `${esc(o)}: ${v.tally[i]}`).join(' · ')} · noch ${Math.ceil(v.remaining)} s</div><button class="btn sm" data-cv="${v.id}">Abstimmung beenden</button></div>`).join('');
+      A.votesAll.map(v => `<div class="proj" style="border-color:var(--blue)"><b>${esc(v.title)}</b><div class="small">${v.options.map((o, i) => `${esc(o)}: ${v.tally[i]}`).join(', ')}, noch ${Math.ceil(v.remaining)} s</div><button class="btn sm" data-cv="${v.id}">Abstimmung beenden</button></div>`).join('');
     $$('[data-force]').forEach(b => b.onclick = () => cmd({ type: 'forceApprove', id: b.dataset.force }));
     $$('[data-cv]').forEach(b => b.onclick = () => cmd({ type: 'closeVote', id: b.dataset.cv }));
     // Nachrichten
-    $('#msgLog').innerHTML = A.messages.slice().reverse().map(m => `<div class="msg ${m.from === 'Spielleitung' ? 'lead' : ''}"><div class="mh">${esc(m.from || '')}${m.fromName ? ' (' + esc(m.fromName) + ')' : ''} → ${esc(m.to || '')} · ${mmss(m.t)}</div>${esc(m.text)}</div>`).join('');
+    $('#msgLog').innerHTML = A.messages.slice().reverse().map(m => `<div class="msg ${m.from === 'Spielleitung' ? 'lead' : ''}"><div class="mh">${esc(m.from || '')}${m.fromName ? ' (' + esc(m.fromName) + ')' : ''} an ${esc(m.to || '')}, ${mmss(m.t)}</div>${esc(m.text)}</div>`).join('');
     // Finale
     const F = A.finalAdmin;
-    $('#final').innerHTML = `<div class="row"><div><div class="tiny muted">ESCAPE-CODE</div><div class="code-show">${esc(A.code)}</div></div><span class="grow"></span><span class="tag ${F.status === 'solved' ? 'green' : F.status === 'active' ? 'blue' : ''}">${{ locked: 'noch gesperrt', active: 'läuft', solved: 'GELÖST' }[F.status]}</span></div>
-      ${F.goals ? `<div class="small" style="margin:6px 0">Mindestziele: ${F.minOk ? '<span class="good">erreicht</span>' : '<span class="bad">verfehlt</span>'} · ${F.goals.map(g => (g.ok ? '✓ ' : '✗ ') + esc(g.label)).join(' · ')}</div>` : '<div class="small muted">Das Finale startet automatisch in Phase 7 (wenn die Mindestziele erreicht sind, sonst nach dem Rettungsprogramm).</div>'}
+    $('#final').innerHTML = `<div class="row"><div><div class="tiny muted">Escape-Code</div><div class="code-show">${esc(A.code)}</div></div><span class="grow"></span><span class="tag ${F.status === 'solved' ? 'green' : F.status === 'active' ? 'blue' : ''}">${{ locked: 'noch gesperrt', active: 'läuft', solved: 'GELÖST' }[F.status]}</span></div>
+      ${F.goals ? `<div class="small" style="margin:6px 0">Mindestziele: ${F.minOk ? '<span class="good">erreicht</span>' : '<span class="bad">verfehlt</span>'}. ${F.goals.map(g => (g.ok ? '✓ ' : '✗ ') + esc(g.label)).join(', ')}</div>` : '<div class="small muted">Das Finale startet automatisch in Phase 7 (wenn die Mindestziele erreicht sind, sonst nach dem Rettungsprogramm).</div>'}
       ${F.rescue ? `<div class="small">Rettungsprogramm: ${F.rescue.progress}/${F.rescue.required}</div>` : ''}
       ${F.stations.length ? `<table class="data" style="margin-top:8px"><tr><th>Station</th><th>Lösung</th><th>Ziffer</th><th>Gruppe</th><th>Versuche</th><th></th></tr>${F.stations.map((x, i) => `<tr><td>${esc(x.title)}</td><td class="num">${x.answer}</td><td class="num"><b>${x.digit}</b></td><td class="small">${x.members.map(esc).join(', ')}</td><td class="num">${x.attempts}</td><td>${x.solved ? '<span class="tag green">gelöst</span>' : `<button class="btn sm" data-rev="${i}">Aufdecken</button>`}</td></tr>`).join('')}</table>` : ''}`;
     $$('[data-rev]').forEach(b => b.onclick = () => cmd({ type: 'reveal', index: Number(b.dataset.rev) }));
-    $('#projStat').textContent = (() => { const p = A.projectsAll.find(x => x.id === $('#projSel').value); return p ? 'Status: ' + p.status : ''; })();
-    $('#inter').innerHTML = A.interactions.slice().reverse().map(i => `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><b>${esc(i.from)}</b> → ${esc(i.to || 'keine Prüfung')}: ${esc(i.project)} <span class="tag">${esc(i.status)}</span></div>`).join('') || '<span class="muted">Noch keine.</span>';
+    $('#projStat').textContent = (() => { const p = A.projectsAll.find(x => x.id === $('#projSel').value); return p ? 'Status: ' + (ST[p.status] || p.status) : ''; })();
+    $('#inter').innerHTML = A.interactions.slice().reverse().map(i => `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><b>${esc(i.from)}</b> → ${esc(i.to || 'keine Prüfung')}: ${esc(i.project)} <span class="tag">${esc(ST[i.status] || i.status)}</span></div>`).join('') || '<span class="muted">Noch keine.</span>';
     $('#log').innerHTML = A.log.slice().reverse().map(l => `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="muted num">${mmss(l.t)}</span> ${esc(l.text)}</div>`).join('');
   }
   login();

@@ -29,7 +29,7 @@
   window.ICONPATH = P;
   window.ICON = function (name, cls) { return `<svg class="icon ${cls || ''}" viewBox="0 0 24 24"><path d="${P[name] || P.info}"/></svg>`; };
   window.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); };
-  window.de = function (n, d = 1) { if (n == null || isNaN(n)) return '–'; return Number(n).toLocaleString('de-AT', { maximumFractionDigits: d, minimumFractionDigits: 0 }); };
+  window.de = function (n, d = 1) { if (n == null || isNaN(n)) return '–'; if (Math.abs(n) < Math.pow(10, -d) / 2) n = 0; return Number(n).toLocaleString('de-AT', { maximumFractionDigits: d, minimumFractionDigits: 0 }); };
   window.mmss = function (sec) { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); };
   window.$ = (sel, root) => (root || document).querySelector(sel);
   window.$$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));

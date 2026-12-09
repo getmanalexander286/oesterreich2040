@@ -27,7 +27,7 @@
   (window.oeSubscribe || (cb => connect({ role: 'player', token }, cb)))((d) => {
     if (d.kicked) { if (window.oeKicked) return window.oeKicked(); localStorage.removeItem('oe_token'); location.href = '/join'; return; }
     S = d; render();
-    handleFx(d.fx, f => { if (f.type !== 'say') SND.play(f.type); if (f.type === 'crisis') toast('KRISE: ' + (f.text || ''), 'err'); });
+    handleFx(d.fx, f => { if (f.type !== 'say') SND.play(f.type); if (f.type === 'crisis') toast('Krise: ' + (f.text || ''), 'err'); });
   });
   // Fehlerfall: Token unbekannt (Server neu gestartet)
   if (!window.oeSubscribe) fetch('/api/stream?role=player&token=' + encodeURIComponent(token)).then(r => { if (r.status === 401) { localStorage.removeItem('oe_token'); location.href = '/join'; } else r.body && r.body.cancel && r.body.cancel(); }).catch(() => { });
@@ -36,10 +36,10 @@
     const m = S.ministry, y = S.you;
     document.documentElement.style.setProperty('--accent', m.color);
     $('#mBadge').style.background = m.color + '22'; $('#mBadge').style.border = '1px solid ' + m.color; $('#mBadge').style.color = m.color; $('#mBadge').innerHTML = ICON(m.icon);
-    $('#mTitle').textContent = m.title; $('#mSub').innerHTML = `${esc(y.name)} · ${esc(m.name)} · Spiel-ID <b>${y.pid}</b>`;
+    $('#mTitle').textContent = m.title; $('#mSub').innerHTML = `${esc(y.name)}, ${esc(m.name)}. Deine Spiel-ID: <b>${y.pid}</b>`;
     const t = S.timer;
     $('#tTime').textContent = t.status === 'lobby' ? '--:--' : (t.remaining >= 0 ? mmss(t.remaining) : '+' + mmss(-t.remaining));
-    $('#tPhase').textContent = t.status === 'lobby' ? 'Warte auf Start' : t.status === 'paused' ? 'PAUSIERT' : t.phase;
+    $('#tPhase').textContent = t.status === 'lobby' ? 'Warte auf Start' : t.status === 'paused' ? 'Pausiert' : t.phase;
     $('#ap').innerHTML = Array.from({ length: 6 }, (_, i) => `<i class="${i < y.ap ? 'on' : ''}"></i>`).join('') ;
     $('#ap').title = `Aktionspunkte: ${y.ap}/6 – Projekte beantragen kostet 1 AP. Richtige Aufgaben geben +1 AP, außerdem +1 AP alle 45 s.`;
     $('#pts').textContent = y.points;
@@ -50,8 +50,8 @@
   function renderCrisis() {
     const ev = S.events[0];
     let h = '';
-    if (ev) h = `<div class="crisis-banner"><div style="font-size:26px;color:var(--red2)">${ICON('krise')}</div><div class="grow"><b style="font-size:17px">KRISE: ${esc(ev.name)}</b><div class="small" style="color:#fecaca">${esc(ev.text)}</div><div class="bar red" style="margin-top:7px"><i style="width:${ev.pct}%"></i></div><div class="tiny muted">Krisenbewältigung ${ev.pct} % · noch ${mmss(ev.remaining)} · Löst Krisenaufgaben, um die Krise abzuwenden!</div></div></div>`;
-    if (S.final && S.final.rescue && S.final.status === 'locked') h += `<div class="crisis-banner"><div class="grow"><b>RETTUNGSPROGRAMM</b> – Die Mindestziele wurden verfehlt. Löst gemeinsam Aufgaben, um die finale Mission freizuschalten: <b>${S.final.rescue.progress} / ${S.final.rescue.required}</b><div class="bar amber" style="margin-top:6px"><i style="width:${Math.min(100, S.final.rescue.progress / S.final.rescue.required * 100)}%"></i></div></div></div>`;
+    if (ev) h = `<div class="crisis-banner"><div style="font-size:28px">${ICON('krise')}</div><div class="grow"><b style="font-size:19px;color:var(--rot)">Krise: ${esc(ev.name)}</b><div class="small">${esc(ev.text)}</div><div class="bar red" style="margin-top:7px"><i style="width:${ev.pct}%"></i></div><div class="tiny muted">Krise zu ${ev.pct} % bewältigt, noch ${mmss(ev.remaining)}. Löst Krisenaufgaben, um sie abzuwenden.</div></div></div>`;
+    if (S.final && S.final.rescue && S.final.status === 'locked') h += `<div class="crisis-banner"><div class="grow"><b>Rettungsprogramm:</b> Die Mindestziele wurden verfehlt. Löst gemeinsam Aufgaben, um die finale Mission freizuschalten: <b>${S.final.rescue.progress} / ${S.final.rescue.required}</b><div class="bar amber" style="margin-top:6px"><i style="width:${Math.min(100, S.final.rescue.progress / S.final.rescue.required * 100)}%"></i></div></div></div>`;
     if (S.timer.status === 'paused') h += `<div class="crisis-banner" style="border-color:var(--blue);background:rgba(20,40,90,.5);animation:none"><b>Die Sitzung ist pausiert.</b></div>`;
     if ($('#crisis').innerHTML !== h) $('#crisis').innerHTML = h;
   }
@@ -61,14 +61,14 @@
     const votes = S.votes || [], inbox = S.inbox || [];
     const key = JSON.stringify([votes.map(v => [v.id, v.mine, v.status, v.count, v.result]), inbox.map(r => r.id), S.timer.status]);
     if (key === urgentKey) { // nur Restzeiten aktualisieren
-      votes.forEach(v => { const el = $(`[data-vrem="${v.id}"]`); if (el) el.textContent = v.status === 'open' ? `noch ${Math.max(0, Math.ceil(v.remaining))} s · ${v.count}/${v.voters} Stimmen` : 'beendet'; });
+      votes.forEach(v => { const el = $(`[data-vrem="${v.id}"]`); if (el) el.textContent = v.status === 'open' ? `noch ${Math.max(0, Math.ceil(v.remaining))} s, ${v.count} von ${v.voters} Stimmen` : 'beendet'; });
       return;
     }
     urgentKey = key;
     let h = '';
     votes.forEach(v => {
       if (v.status === 'closed') { h += `<div class="card vote"><div class="kicker">${ICON('vote')} Kabinettsbeschluss</div><h2>${esc(v.title)}</h2><div>Ergebnis: <b>${esc(v.options[v.result])}</b> (${(v.counts || []).join(' : ')})</div></div>`; return; }
-      h += `<div class="card vote"><div class="kicker">${ICON('vote')} Kabinettsabstimmung · <span data-vrem="${v.id}">noch ${Math.ceil(v.remaining)} s · ${v.count}/${v.voters} Stimmen</span></div><h2>${esc(v.title)}</h2><div class="muted" style="margin-bottom:10px">${esc(v.text)}</div>`;
+      h += `<div class="card vote"><div class="kicker">${ICON('vote')} Kabinettsabstimmung, <span data-vrem="${v.id}">noch ${Math.ceil(v.remaining)} s, ${v.count} von ${v.voters} Stimmen</span></div><h2>${esc(v.title)}</h2><div class="muted" style="margin-bottom:10px">${esc(v.text)}</div>`;
       if (v.mine !== undefined) h += `<div class="tag blue">Du hast abgestimmt: ${esc(v.options[v.mine])}</div>`;
       else h += `<div class="opts">${v.options.map((o, i) => `<button class="opt" data-vote="${v.id}" data-o="${i}">${esc(o)}</button>`).join('')}</div>`;
       h += '</div>';
@@ -118,7 +118,7 @@
     else if (r.error && btn) btn.disabled = false;
   }
   function buildTask(t) {
-    const el = document.createElement('div'); el.className = 'card' + (t.crisis ? ' crisis' : '');
+    const el = document.createElement('div'); el.className = 'card' + (t.crisis ? ' crisis' : ''); el.dataset.task = t.id;
     el.innerHTML = taskHead(t);
     const body = document.createElement('div'); el.appendChild(body);
     const foot = document.createElement('div'); foot.className = 'row'; foot.style.marginTop = '12px'; el.appendChild(foot);
@@ -164,10 +164,17 @@
       body.innerHTML = `<div class="tiny muted">Ziehe die Begriffe in die passende Kategorie – oder tippe erst einen Begriff und dann die Kategorie an.</div><div class="chips" data-pool></div><div class="zones">${t.categories.map(c => `<div class="zone" data-cat="${c.id}"><div class="zt">${esc(c.label)}</div><div data-in></div></div>`).join('')}</div>`;
       const draw = () => {
         $('[data-pool]', body).innerHTML = t.items.filter(i => !map[i.id]).map(i => `<div class="chip ${picked === i.id ? 'sel' : ''}" draggable="true" data-id="${i.id}">${esc(i.label)}</div>`).join('') || '<span class="tiny muted">Alle Begriffe zugeordnet ✓</span>';
-        $$('.zone', body).forEach(z => { $('[data-in]', z).innerHTML = t.items.filter(i => map[i.id] === z.dataset.cat).map(i => `<span class="chip" draggable="true" data-id="${i.id}" title="Zurücklegen: anklicken">${esc(i.label)}</span>`).join(''); z.classList.toggle('ready', !!picked); });
+        $$('.zone', body).forEach(z => { $('[data-in]', z).innerHTML = t.items.filter(i => map[i.id] === z.dataset.cat).map(i => `<span class="chip" draggable="true" data-id="${i.id}" title="Antippen, um den Begriff zurückzulegen">${esc(i.label)}</span>`).join(''); z.classList.toggle('ready', !!picked); });
         $$('.chip', body).forEach(c => {
           c.ondragstart = e => e.dataTransfer.setData('text/plain', c.dataset.id);
-          c.onclick = (e) => { e.stopPropagation(); const id = c.dataset.id; if (map[id]) { delete map[id]; picked = null; } else picked = picked === id ? null : id; draw(); };
+          c.onclick = (e) => {
+            e.stopPropagation(); const id = c.dataset.id;
+            const zone = c.closest('.zone');
+            if (zone && picked && picked !== id) { map[picked] = zone.dataset.cat; picked = null; } // in eine Kategorie tippen, auch wenn dort schon ein Begriff liegt
+            else if (map[id]) { delete map[id]; picked = null; }
+            else picked = picked === id ? null : id;
+            draw();
+          };
         });
       };
       $$('.zone', body).forEach(z => {
@@ -194,8 +201,8 @@
       const draw = () => {
         let h = '', cost = 0;
         g.edges.forEach(e => { const a = N[e.a], b = N[e.b], on = sel.has(e.id); if (on) cost += e.cost; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-          h += `<g class="edge" data-e="${e.id}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="18"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.broken ? '#ef4444' : on ? '#22d3ee' : '#334766'}" stroke-width="${on ? 5 : 3}" ${e.broken ? 'stroke-dasharray="6 6"' : ''} ${on ? 'style="filter:drop-shadow(0 0 4px #22d3ee)"' : ''}/><circle cx="${mx}" cy="${my}" r="11" fill="#0b1426" stroke="${e.broken ? '#ef4444' : on ? '#22d3ee' : '#334766'}"/><text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${e.broken ? '#f87171' : '#e8eef9'}">${e.broken ? '✖' : e.cost}</text></g>`; });
-        g.nodes.forEach(n => { h += `<circle cx="${n.x}" cy="${n.y}" r="9" fill="#fb923c" stroke="#fff" stroke-width="1.5"/><text x="${n.x}" y="${n.y - 14}" text-anchor="middle" font-size="10.5" fill="#cbd5e1">${esc(n.label)}</text>`; });
+          h += `<g class="edge" data-e="${e.id}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="18"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.broken ? '#C8102E' : on ? '#1C5FA8' : '#AEB9C4'}" stroke-width="${on ? 6 : 3}" ${e.broken ? 'stroke-dasharray="6 6"' : ''}/><circle cx="${mx}" cy="${my}" r="11" fill="#FFFFFF" stroke="${e.broken ? '#C8102E' : on ? '#1C5FA8' : '#AEB9C4'}" stroke-width="1.5"/><text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="${e.broken ? '#C8102E' : '#17212B'}">${e.broken ? '✖' : e.cost}</text></g>`; });
+        g.nodes.forEach(n => { h += `<circle cx="${n.x}" cy="${n.y}" r="9" fill="#17212B" stroke="#fff" stroke-width="2"/><text x="${n.x}" y="${n.y - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#17212B">${esc(n.label)}</text>`; });
         svg.innerHTML = h;
         $('[data-cost]', body).textContent = cost; $('[data-cost]', body).className = 'num ' + (cost > t.budget ? 'bad' : '');
         const c = conn(); const tg = $('[data-conn]', body); tg.textContent = c ? 'alle verbunden ✓' : 'nicht alle verbunden'; tg.className = 'tag ' + (c ? 'green' : '');
@@ -213,7 +220,7 @@
     const digits = `<div class="stations-digits">${F.digits.map(d => `<div class="digit ${d !== null ? 'on' : ''}">${d !== null ? d : '?'}</div>`).join('')}</div>`;
     if (F.status === 'solved') { A.innerHTML = `<div class="card" style="text-align:center;border-color:var(--green)"><div class="kicker" style="justify-content:center">Mission erfüllt</div><h2 style="font-size:30px">Österreich hat die Energiewende gemeistert!</h2>${digits}<p class="muted">Schaut auf den Beamer – dort steht euer Escape-Code.</p></div>`; return; }
     if (!st) { A.innerHTML = `<div class="card"><h2>Finale Mission</h2>${digits}<p>Hilf den anderen Stationen!</p></div>`; return; }
-    A.innerHTML = `<div class="card" style="border-color:var(--cyan)"><div class="kicker">${ICON('target')} Finale Mission · ${esc(st.theme)}</div><h2>${esc(st.title)}</h2>${digits}
+    A.innerHTML = `<div class="card" style="border-left:6px solid var(--ink)"><div class="kicker">${ICON('target')} Finale Mission: ${esc(st.theme)}</div><h2>${esc(st.title)}</h2>${digits}
       <p class="small muted">Deine Station: ${st.members.map(m => `<b>${esc(m.name)}</b> (${esc(m.ministry)})`).join(', ')}. Jede Person hat andere Informationen – tauscht sie mündlich aus!</p>
       <div class="kicker" style="margin-top:8px">Deine Informationen</div>${st.pieces.map(p => `<div class="piece">${esc(p)}</div>`).join('')}
       <div class="prompt" style="margin-top:12px"><b>Frage:</b> ${esc(st.question)}</div>
@@ -268,7 +275,7 @@
     else if (m.ability.target === 'project') { const reqs = (c.focus && c.focus.requests) || []; h += reqs.length ? `<div class="row"><select id="abTarget" class="grow">${reqs.map(r => `<option value="${r.project}">${esc(r.name)}</option>`).join('')}</select><button class="btn blue sm" data-ability>Einsetzen</button></div>` : '<div class="tiny muted">Sobald ein Projekt beantragt ist, kannst du es priorisieren.</div>'; }
     else h += `<button class="btn blue" data-ability ${S.timer.status !== 'running' ? 'disabled' : ''}>Jetzt einsetzen</button>`;
     h += '</div>';
-    if (c.storage) { const s = c.storage, pct = s.cap ? Math.round(s.charge / s.cap * 100) : 0; h += `<div class="proj"><div class="pn">${ICON('speicher')} Speicher-Pult</div><div class="row" style="margin:8px 0"><div class="bar grow" style="height:14px"><i style="width:${pct}%"></i></div><b class="num">${pct} %</b></div><div class="small muted">Füllstand ${de(s.charge)} / ${de(s.cap)} · max. Leistung ${de(s.power)} EE · speist gerade ${de(s.out)} EE ein</div><div class="mode-btns" style="margin-top:8px">${[['laden', 'Laden'], ['reserve', 'Reserve halten'], ['einspeisen', 'Einspeisen']].map(([k, l]) => `<button class="btn ${s.mode === k ? 'on' : ''}" data-ctl="storageMode" data-v="${k}">${l}</button>`).join('')}</div><div class="tiny muted" style="margin-top:6px">Laden nutzt Überschuss – sonst Gaskraftwerke (CO₂!). Einspeisen deckt Lücken. Bei Krisen rechtzeitig umschalten!</div></div>`; }
+    if (c.storage) { const s = c.storage, pct = s.cap ? Math.round(s.charge / s.cap * 100) : 0; h += `<div class="proj"><div class="pn">${ICON('speicher')} Speicher-Pult</div><div class="row" style="margin:8px 0"><div class="bar grow" style="height:14px"><i style="width:${pct}%"></i></div><b class="num">${pct} %</b></div><div class="small muted">Füllstand ${de(s.charge)} von ${de(s.cap)}, max. Leistung ${de(s.power)} EE, speist gerade ${de(s.out)} EE ein</div><div class="mode-btns" style="margin-top:8px">${[['laden', 'Laden'], ['reserve', 'Reserve halten'], ['einspeisen', 'Einspeisen']].map(([k, l]) => `<button class="btn ${s.mode === k ? 'on' : ''}" data-ctl="storageMode" data-v="${k}">${l}</button>`).join('')}</div><div class="tiny muted" style="margin-top:6px">Laden nutzt Überschuss – sonst Gaskraftwerke (CO₂!). Einspeisen deckt Lücken. Bei Krisen rechtzeitig umschalten!</div></div>`; }
     if (c.crisis) h += `<div class="proj"><div class="pn">${ICON('krise')} Notfallstufe</div><div class="small muted">Jede Stufe senkt den Bedarf um 3 EE (Sparappelle, Rationierung) – verärgert aber die Bevölkerung.</div><div class="mode-btns" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${[0, 1, 2, 3].map(l => `<button class="btn ${c.crisis.level === l ? 'on' : ''}" data-ctl="crisisLevel" data-v="${l}">${l === 0 ? 'Normal' : 'Stufe ' + l}</button>`).join('')}</div></div>`;
     if (c.industry) h += `<div class="proj"><div class="pn">${ICON('industrie')} Industrielles Lastmanagement</div><div class="small muted">−5 EE Bedarf, kostet laufend Produktion (Budget).</div><button class="btn ${c.industry.on ? 'danger' : ''}" style="margin-top:8px" data-ctl="industryShift" data-v="${c.industry.on ? '' : '1'}">${c.industry.on ? 'Lastmanagement beenden' : 'Lastmanagement starten'}</button></div>`;
     if (c.focus) h += `<div class="proj"><div class="pn">${ICON('flag')} Regierungsschwerpunkt</div><div class="small muted">Projekte im Schwerpunkt werden 25 % schneller gebaut (5 Minuten).${c.focus.cooldown ? ` Änderung in ${Math.ceil(c.focus.cooldown)} s möglich.` : ''}</div><div class="mode-btns" style="grid-template-columns:1fr 1fr;margin-top:8px">${Object.keys(c.focus.names).map(k => `<button class="btn sm ${c.focus.value === k ? 'on' : ''}" data-ctl="focus" data-v="${k}">${esc(c.focus.names[k])}</button>`).join('')}</div></div>`;
@@ -280,7 +287,7 @@
   function tabMission() {
     const m = S.mission, sc = S.secret;
     let h = `<div class="proj" style="border-color:${m.done ? 'var(--green)' : 'var(--line2)'}"><div class="kicker">${ICON('target')} Ministeriumsziel</div><div class="pn" style="margin:4px 0">${esc(m.text)}</div><div class="row"><span class="tag ${m.done ? 'green' : 'amber'}">${m.done ? 'erfüllt' : 'offen'}</span><span class="small muted">${esc(m.prog)}</span></div><div class="tiny muted" style="margin-top:4px">+30 Punkte bei Erfüllung</div></div>`;
-    if (sc) h += `<div class="proj" style="border-color:${sc.done ? 'var(--green)' : '#7c3aed'}"><div class="kicker">${ICON('lock')} Geheime Mission</div><div class="pn" style="margin:4px 0">${esc(sc.text)}</div><div class="row"><span class="tag ${sc.done ? 'green' : 'amber'}">${sc.done ? 'erfüllt' : 'offen'}</span><span class="small muted">${esc(sc.prog)}</span></div></div>`;
+    if (sc) h += `<div class="proj" style="border-color:${sc.done ? 'var(--green)' : 'var(--line2)'}"><div class="kicker">${ICON('lock')} Geheime Mission</div><div class="pn" style="margin:4px 0">${esc(sc.text)}</div><div class="row"><span class="tag ${sc.done ? 'green' : 'amber'}">${sc.done ? 'erfüllt' : 'offen'}</span><span class="small muted">${esc(sc.prog)}</span></div></div>`;
     else h += '<div class="proj locked"><div class="kicker">Geheime Mission</div><div class="small muted">Wird in der 2. Regierungsrunde vergeben.</div></div>';
     const g = S.goals, s = S.sim;
     h += `<div class="kicker" style="margin:12px 0 6px">Ziele der Regierung</div><div class="facts">
@@ -297,7 +304,7 @@
   }
   function tabMsgs() {
     const ms = S.messages || [];
-    return `<div class="msgs">${ms.length ? ms.map(m => `<div class="msg ${m.mine ? 'mine' : ''} ${m.from === 'Spielleitung' ? 'lead' : ''} ${m.from === 'System' ? 'sys' : ''}"><div class="mh">${esc(m.from)}${m.fromName ? ' (' + esc(m.fromName) + ')' : ''} → ${esc(m.to)} · ${mmss(m.t)}</div>${esc(m.text)}</div>`).join('') : '<p class="muted small">Noch keine Nachrichten. Koordiniert euch!</p>'}</div>`;
+    return `<div class="msgs">${ms.length ? ms.map(m => `<div class="msg ${m.mine ? 'mine' : ''} ${m.from === 'Spielleitung' ? 'lead' : ''} ${m.from === 'System' ? 'sys' : ''}"><div class="mh">${esc(m.from)}${m.fromName ? ' (' + esc(m.fromName) + ')' : ''} an ${esc(m.to)}, ${mmss(m.t)}</div>${esc(m.text)}</div>`).join('') : '<p class="muted small">Noch keine Nachrichten. Koordiniert euch!</p>'}</div>`;
   }
   let composerBuilt = '';
   function buildComposer() {
@@ -316,7 +323,7 @@
     return `<div class="facts"><div class="kv"><span>Strombedarf</span><b>${de(s.demand)} EE</b></div><div class="kv"><span>Erzeugung</span><b>${de(s.supply)} EE</b></div><div class="kv"><span>Bilanz</span><b class="${s.deficit > 0 ? 'bad' : 'good'}">${s.deficit > 0 ? 'Mangel ' + de(s.deficit) : 'gedeckt'}${s.imported ? ' (Import ' + de(s.imported) + ')' : ''}</b></div>
       <div class="kv"><span>Sonne / Wind / Wasser</span><b>${de(s.solar)} / ${de(s.wind)} / ${de(s.hydro)}</b></div><div class="kv"><span>Fossil (Kapazität)</span><b>${de(s.fossil)} (${de(s.fossilCap)})</b></div><div class="kv"><span>Budget</span><b class="${s.budget < 0 ? 'bad' : ''}">${de(s.budget)} Mrd €</b></div></div>
       ${g('Erneuerbar', s.renewShare, 100, '', de(s.renewShare, 0) + '%')}${g('CO₂-Index', s.co2, 110, 'red', de(s.co2, 0))}${g('Netzstabilität', s.stability, 100, s.stability < 40 ? 'red' : '', de(s.stability, 0) + '%')}${g('Speicher', s.charge, Math.max(1, s.storageCap), '', de(s.charge, 0) + '/' + de(s.storageCap, 0))}${g('Zufriedenheit', s.satisfaction, 100, s.satisfaction < 40 ? 'amber' : '', de(s.satisfaction, 0) + '%')}${g('Akzeptanz', s.acceptance, 100, '', de(s.acceptance, 0) + '%')}
-      <div class="small muted" style="margin-top:6px">1 EE (Energieeinheit) ≈ 100 MW Leistung. Proteste: ${s.protests} · Blackouts: ${s.blackouts}</div>`;
+      <div class="small muted" style="margin-top:6px">1 EE (Energieeinheit) ≈ 100 MW Leistung. Proteste: ${s.protests}. Blackouts: ${s.blackouts}.</div>`;
   }
   function bindTab() {
     $$('[data-submit]').forEach(b => b.onclick = async () => { b.disabled = true; const r = await act({ type: 'submit', project: b.dataset.submit }); if (!r.error) { toast('Antrag eingereicht!', 'ok'); SND.play('request'); } else b.disabled = false; });
