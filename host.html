@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spielleitung & Beamer – Österreich 2040</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23ef4444%22/%3E%3Cpath d=%22M13 3L5 14h6l-1 7 8-11h-6z%22 fill=%22white%22/%3E%3C/svg%3E"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23ef4444%22/%3E%3Cpath d=%22M13 3L5 14h6l-1 7 8-11h-6z%22 fill=%22white%22/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css"></head>
+<body class="display">
+<div class="dsp">
+  <header class="dsp-head">
+    <div class="brand"><div class="logo-mark"></div><div><b>ÖSTERREICH 2040</b><span>MISSION ENERGIEWENDE</span></div></div>
+    <div class="phase-steps" id="steps"></div>
+    <div class="big-timer"><div class="t num" id="timer">45:00</div><div class="s" id="timerSub">Spielzeit</div></div>
+  </header>
+  <section class="dsp-main">
+    <div class="dsp-side" id="left"></div>
+    <div class="map-wrap" id="mapWrap">
+      <svg id="map"></svg>
+      <div class="map-overlay-title" id="mapTitle">Lagebild Österreich · Energienetz live</div>
+      <div id="crisisOv"></div>
+      <div id="voteOv"></div>
+      <div id="mapNote" style="position:absolute;right:14px;bottom:12px;font-size:11px;color:var(--dim)">1 EE ≈ 100 MW</div>
+    </div>
+    <div class="dsp-side" id="right"></div>
+  </section>
+  <footer class="dsp-foot">
+    <div class="ticker"><div class="lbl">LIVE</div><div class="track" id="ticker"></div></div>
+    <div class="row"><div class="ministers" id="ministers"></div><div id="vol"></div></div>
+  </footer>
+</div>
+<div id="ov"></div>
+<div id="gate" class="hidden"><button id="gateBtn"></button></div>
+<div class="audio-gate" id="setup"><div class="ov-card" style="text-align:center;max-width:680px"><div class="logo" style="justify-content:center"><div class="logo-mark"></div><h1 class="title">ÖSTERREICH 2040<small>MISSION ENERGIEWENDE</small></h1></div>
+<p class="muted" style="font-size:17px;margin:20px 0 6px">Dieser Laptop ist die <b>Spielleitung</b>: Er zeigt den Beamer und führt das Spiel. Lass dieses Fenster während des ganzen Spiels offen.</p>
+<p class="muted small">Die Steuerung (Lehrer-Dashboard) öffnest du danach mit dem Knopf oben rechts in einem zweiten Fenster.</p>
+<button class="btn primary lg" id="newBtn" style="width:100%;margin-top:14px">Neues Spiel erstellen</button><div id="resumeBox"></div></div></div>
+<div id="hostbar" style="position:fixed;top:66px;right:18px;z-index:260;display:flex;gap:8px;align-items:center"></div>
+<script src="js/mapdata.js"></script>
+<script src="js/common.js"></script>
+<script src="js/map.js"></script>
+<script src="js/net.js"></script>
+<script src="js/engine.bundle.js"></script>
+<script src="js/host.js"></script>
+</body></html>

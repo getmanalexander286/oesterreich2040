@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ministerium – Österreich 2040</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23ef4444%22/%3E%3Cpath d=%22M13 3L5 14h6l-1 7 8-11h-6z%22 fill=%22white%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23ef4444%22/%3E%3Cpath d=%22M13 3L5 14h6l-1 7 8-11h-6z%22 fill=%22white%22/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div id="joinBox" class="panel join-box">
+  <div class="logo" style="margin-bottom:18px"><div class="logo-mark" style="width:48px;height:48px"></div><h1 class="title" style="font-size:28px">ÖSTERREICH 2040<small style="font-size:12px">MISSION ENERGIEWENDE</small></h1></div>
+  <div id="stepCode"><label class="muted">Spielcode (steht am Beamer)</label><input id="codeIn" maxlength="4" placeholder="z. B. K7Q2" autocomplete="off" style="text-transform:uppercase;letter-spacing:.3em;font-weight:800"><button class="btn primary lg" style="width:100%" id="codeGo">Weiter</button></div>
+  <div id="stepConn" class="hidden"><p class="pulse" id="connMsg">Verbinde mit dem Spiel …</p><p class="tiny muted" id="connSub"></p></div>
+  <div id="stepName" class="hidden"><div class="tag green" style="margin-bottom:12px" id="codeTag"></div><br><label class="muted">Dein Vorname</label><input id="name" maxlength="24" placeholder="z. B. Lena" autocomplete="off"><button class="btn primary lg" style="width:100%" id="go">Ministerium übernehmen</button>
+    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><details><summary class="muted" style="cursor:pointer">Ich war schon im Spiel (Spiel-ID)</summary><input id="pid" maxlength="4" placeholder="4-stellige Spiel-ID" inputmode="numeric"><button class="btn" style="width:100%" id="re">Wieder einsteigen</button></details></div>
+</div>
+<div id="app" class="hidden">
+<header class="pl-top">
+  <div class="min-badge" id="mBadge"></div>
+  <div class="grow" style="min-width:0"><div class="pl-title" id="mTitle">Verbinde …</div><div class="pl-sub" id="mSub"></div></div>
+  <div class="timer-box"><div class="t num" id="tTime">--:--</div><div class="p" id="tPhase"></div></div>
+  <div class="col" style="gap:3px;align-items:flex-end"><div class="tiny muted">AKTIONSPUNKTE</div><div class="ap" id="ap"></div></div>
+  <div class="stat-mini"><b class="num" id="pts">0</b><span class="tiny muted">PUNKTE</span></div>
+  <button class="btn sm" id="helpBtn" title="Die Lehrkraft um Hilfe bitten">?</button>
+  <div id="vol"></div>
+</header>
+<div id="crisis"></div>
+<main class="pl-grid" id="main">
+  <section class="now-list">
+    <div id="urgent" class="now-list"></div>
+    <div id="taskArea"></div>
+  </section>
+  <aside class="panel" id="side">
+    <div class="tabs" id="tabs"></div>
+    <div id="tabBody"></div>
+    <div id="composer" class="hidden" style="margin-top:10px"></div>
+  </aside>
+</main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/net.js"></script>
+<script src="js/play.js"></script>
+</body></html>
